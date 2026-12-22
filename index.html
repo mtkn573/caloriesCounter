@@ -14,6 +14,13 @@
             width:100%;
             height:100%;
         }
+        @media (min-width: 1440px){
+            html,
+            body,
+            input {
+                font-size: 50px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -38,54 +45,66 @@
         <img id="swimmingPoolSubmit"src="resources/submit.png"style="width:100%;height:40px">
     </div>
     <script>
-        document.getElementById(`treadmill`).addEventListener(`click`,function(){
-            document.getElementById(`mainState`).style.display=`none` 
-            document.getElementById(`treadmillState`).style.display=`flex`
-        })
-        document.getElementById(`treadmillTimeInMinutes`).addEventListener(`input`,function(){
-            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
-            if(timeInMinutes==""){
+
+        isAndroid=/Android/i.test(navigator.userAgent)
+        isAndroid=/Android/i.test(navigator.userAgent)
+        isIos=/iPad|iPhone|iPod/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+        if(!isAndroid&&!isIos){
+            document.body.innerHTML="korzystanie z apki chyba jest możliwe na urządzeniach z ios lub android.<br><br>app is i guess available on devices with ios or android."
+            document.body.style.display="flex"
+            document.body.style.justifyContent="center"
+            document.body.style.alignItems="center"
+        }
+        else{
+            document.getElementById(`treadmill`).addEventListener(`click`,function(){
+                document.getElementById(`mainState`).style.display=`none` 
+                document.getElementById(`treadmillState`).style.display=`flex`
+            })
+            document.getElementById(`treadmillTimeInMinutes`).addEventListener(`input`,function(){
+                timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
+                if(timeInMinutes==""){
+                    document.getElementById(`treadmillState`).children[0].style.display=`none`
+                }else{
+                    approximatelyCaloriesUsed=timeInMinutes*2.666 
+                    document.getElementById(`treadmillState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
+                    document.getElementById(`treadmillState`).children[0].style.display=`block`
+                }
+            })
+            document.getElementById(`treadmillSubmit`).addEventListener(`click`,function(){
+                timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
+                if(timeInMinutes>0){
+                    approximatelyCaloriesUsed=timeInMinutes*2.666 
+                }
+                timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value=""
                 document.getElementById(`treadmillState`).children[0].style.display=`none`
-            }else{
-                approximatelyCaloriesUsed=timeInMinutes*2.666 
-                document.getElementById(`treadmillState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
-                document.getElementById(`treadmillState`).children[0].style.display=`block`
-            }
-        })
-        document.getElementById(`treadmillSubmit`).addEventListener(`click`,function(){
-            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
-            if(timeInMinutes>0){
-                approximatelyCaloriesUsed=timeInMinutes*2.666 
-            }
-            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value=""
-            document.getElementById(`treadmillState`).children[0].style.display=`none`
-            document.getElementById(`mainState`).style.display=`flex` 
-            document.getElementById(`treadmillState`).style.display=`none`
-        })
-        document.getElementById(`swimmingPool`).addEventListener(`click`,function(){
-            document.getElementById(`mainState`).style.display=`none` 
-            document.getElementById(`swimmingPoolState`).style.display=`flex`
-        })
-        document.getElementById(`swimmingPoolTimeInMinutes`).addEventListener(`input`,function(){
-            timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
-            if(timeInMinutes==""){
+                document.getElementById(`mainState`).style.display=`flex` 
+                document.getElementById(`treadmillState`).style.display=`none`
+            })
+            document.getElementById(`swimmingPool`).addEventListener(`click`,function(){
+                document.getElementById(`mainState`).style.display=`none` 
+                document.getElementById(`swimmingPoolState`).style.display=`flex`
+            })
+            document.getElementById(`swimmingPoolTimeInMinutes`).addEventListener(`input`,function(){
+                timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
+                if(timeInMinutes==""){
+                    document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
+                }else{
+                    approximatelyCaloriesUsed=timeInMinutes*5.333 
+                    document.getElementById(`swimmingPoolState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
+                    document.getElementById(`swimmingPoolState`).children[0].style.display=`block`
+                }
+            })
+            document.getElementById(`swimmingPoolSubmit`).addEventListener(`click`,function(){
+                timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
+                if(timeInMinutes>0){
+                    approximatelyCaloriesUsed=timeInMinutes*5.333
+                }
+                document.getElementById(`swimmingPoolTimeInMinutes`).value=""
                 document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
-            }else{
-                approximatelyCaloriesUsed=timeInMinutes*5.333 
-                document.getElementById(`swimmingPoolState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
-                document.getElementById(`swimmingPoolState`).children[0].style.display=`block`
-            }
-        })
-        document.getElementById(`swimmingPoolSubmit`).addEventListener(`click`,function(){
-            timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
-            if(timeInMinutes>0){
-                approximatelyCaloriesUsed=timeInMinutes*5.333
-            }
-            document.getElementById(`swimmingPoolTimeInMinutes`).value=""
-            document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
-            document.getElementById(`mainState`).style.display=`flex` 
-            document.getElementById(`swimmingPoolState`).style.display=`none`
-        })
+                document.getElementById(`mainState`).style.display=`flex` 
+                document.getElementById(`swimmingPoolState`).style.display=`none`
+            })
+        }
     </script>
 </body>
 </html>
