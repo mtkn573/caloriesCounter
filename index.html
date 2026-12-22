@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>caloriesCounter</title>
+    <!-- to do add icon. -->
+    <style>
+        *{
+            margin:0;
+            padding:0;
+        }
+        html,body{
+            width:100%;
+            height:100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="mainState"style="display:flex;flex-direction:column;justify-content:flex-end;height:100%;">
+        <hr>
+        <div>proszę wybrać typ treningu.</div>
+        <div style="display:flex;">
+            <img id="treadmill"src="resources/treadmill.png"style="width:50%;height:120px;">
+            <img id="swimmingPool"src="resources/swimmingPool.png"style="width:50%;height:120px;">
+        </div>
+    </div>
+    <div id="treadmillState"style="width:100%;display:none;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;">
+        <div style="display:none;">szacunkowe zużycie kalorii to.</div>
+        <div>proszę wprowdzić czas treningu na bieżni w minutach.</div>
+        <input id="treadmillTimeInMinutes" type="number"min="0"style="width:99%;height:42px;text-align:center;">
+        <img id="treadmillSubmit"src="resources/submit.png"style="width:100%;height:40px">
+    </div>
+    <div id="swimmingPoolState"style="width:100%;display:none;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;">
+        <div style="display:none;">szacunkowe zużycie kalorii to.</div>
+        <div>proszę wprowdzić czas pływania żabką w basenie w minutach.</div>
+        <input id="swimmingPoolTimeInMinutes" type="number"min="0"style="width:99%;height:42px;text-align:center;">
+        <img id="swimmingPoolSubmit"src="resources/submit.png"style="width:100%;height:40px">
+    </div>
+    <script>
+        document.getElementById(`treadmill`).addEventListener(`click`,function(){
+            document.getElementById(`mainState`).style.display=`none` 
+            document.getElementById(`treadmillState`).style.display=`flex`
+        })
+        document.getElementById(`treadmillTimeInMinutes`).addEventListener(`input`,function(){
+            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
+            if(timeInMinutes==""){
+                document.getElementById(`treadmillState`).children[0].style.display=`none`
+            }else{
+                approximatelyCaloriesUsed=timeInMinutes*2.666 
+                document.getElementById(`treadmillState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
+                document.getElementById(`treadmillState`).children[0].style.display=`block`
+            }
+        })
+        document.getElementById(`treadmillSubmit`).addEventListener(`click`,function(){
+            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
+            if(timeInMinutes>0){
+                approximatelyCaloriesUsed=timeInMinutes*2.666 
+            }
+            timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value=""
+            document.getElementById(`treadmillState`).children[0].style.display=`none`
+            document.getElementById(`mainState`).style.display=`flex` 
+            document.getElementById(`treadmillState`).style.display=`none`
+        })
+        document.getElementById(`swimmingPool`).addEventListener(`click`,function(){
+            document.getElementById(`mainState`).style.display=`none` 
+            document.getElementById(`swimmingPoolState`).style.display=`flex`
+        })
+        document.getElementById(`swimmingPoolTimeInMinutes`).addEventListener(`input`,function(){
+            timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
+            if(timeInMinutes==""){
+                document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
+            }else{
+                approximatelyCaloriesUsed=timeInMinutes*5.333 
+                document.getElementById(`swimmingPoolState`).children[0].innerHTML=`szacunkowe zużycie kalorii to ${approximatelyCaloriesUsed}.`
+                document.getElementById(`swimmingPoolState`).children[0].style.display=`block`
+            }
+        })
+        document.getElementById(`swimmingPoolSubmit`).addEventListener(`click`,function(){
+            timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
+            if(timeInMinutes>0){
+                approximatelyCaloriesUsed=timeInMinutes*5.333
+            }
+            document.getElementById(`swimmingPoolTimeInMinutes`).value=""
+            document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
+            document.getElementById(`mainState`).style.display=`flex` 
+            document.getElementById(`swimmingPoolState`).style.display=`none`
+        })
+    </script>
+</body>
+</html>
