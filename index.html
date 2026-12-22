@@ -25,6 +25,16 @@
 </head>
 <body>
     <div id="mainState"style="display:flex;flex-direction:column;justify-content:flex-end;height:100%;">
+        <div id="history"style="overflow:auto;">
+            <div>15.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>16.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>17.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>18.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>19.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>20.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>21.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>22.12.2026 szacunkowo zużyte kalorie to 160.</div>
+        </div>
         <hr>
         <div>proszę wybrać typ treningu.</div>
         <div style="display:flex;">
@@ -45,7 +55,6 @@
         <img id="swimmingPoolSubmit"src="resources/submit.png"style="width:100%;height:40px">
     </div>
     <script>
-
         isAndroid=/Android/i.test(navigator.userAgent)
         isAndroid=/Android/i.test(navigator.userAgent)
         isIos=/iPad|iPhone|iPod/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
@@ -56,6 +65,10 @@
             document.body.style.alignItems="center"
         }
         else{
+            window.addEventListener(`load`,function(){
+                box=document.getElementById(`history`)
+                box.scrollTop=box.scrollHeight
+            })
             document.getElementById(`treadmill`).addEventListener(`click`,function(){
                 document.getElementById(`mainState`).style.display=`none` 
                 document.getElementById(`treadmillState`).style.display=`flex`
