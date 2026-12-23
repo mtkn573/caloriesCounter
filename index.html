@@ -26,14 +26,14 @@
 <body>
     <div id="mainState"style="display:flex;flex-direction:column;justify-content:flex-end;height:100%;">
         <div id="history"style="overflow:auto;">
-            <div>15.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <!-- <div>15.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>16.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>17.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>18.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>19.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>20.12.2026 szacunkowo zużyte kalorie to 160.</div>
             <div>21.12.2026 szacunkowo zużyte kalorie to 160.</div>
-            <div>22.12.2026 szacunkowo zużyte kalorie to 160.</div>
+            <div>22.12.2026 szacunkowo zużyte kalorie to 160.</div> -->
         </div>
         <hr>
         <div>proszę wybrać typ treningu.</div>
@@ -65,6 +65,23 @@
             document.body.style.alignItems="center"
         }
         else{
+            function addHistoryEntry(calories){
+                const date=new Date()
+                const dateText=`${String(date.getDate()).padStart(2,`0`)}.${String(date.getMonth()+1).padStart(2,`0`)}.${date.getFullYear()}`
+                const dateKey=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,`0`)}-${String(date.getDate()).padStart(2,`0`)}`
+                const history=document.getElementById(`history`)
+                let historyEntry=history.querySelector(`[data-date="${dateKey}"]`)
+                if(historyEntry){
+                    calories=Number((Number(historyEntry.dataset.calories)+calories).toFixed(3))
+                }else{
+                    historyEntry=document.createElement(`div`)
+                    historyEntry.dataset.date=dateKey
+                    history.appendChild(historyEntry)
+                }
+                historyEntry.dataset.calories=calories
+                historyEntry.textContent=`${dateText} szacunkowo zużyte kalorie to ${calories}.`
+                history.scrollTop=history.scrollHeight
+            }
             window.addEventListener(`load`,function(){
                 box=document.getElementById(`history`)
                 box.scrollTop=box.scrollHeight
@@ -87,6 +104,7 @@
                 timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
                 if(timeInMinutes>0){
                     approximatelyCaloriesUsed=timeInMinutes*2.666 
+                    addHistoryEntry(approximatelyCaloriesUsed)
                 }
                 timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value=""
                 document.getElementById(`treadmillState`).children[0].style.display=`none`
@@ -111,6 +129,7 @@
                 timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
                 if(timeInMinutes>0){
                     approximatelyCaloriesUsed=timeInMinutes*5.333
+                    addHistoryEntry(approximatelyCaloriesUsed)
                 }
                 document.getElementById(`swimmingPoolTimeInMinutes`).value=""
                 document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
