@@ -65,23 +65,6 @@
             document.body.style.alignItems="center"
         }
         else{
-            function addHistoryEntry(calories){
-                const date=new Date()
-                const dateText=`${String(date.getDate()).padStart(2,`0`)}.${String(date.getMonth()+1).padStart(2,`0`)}.${date.getFullYear()}`
-                const dateKey=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,`0`)}-${String(date.getDate()).padStart(2,`0`)}`
-                const history=document.getElementById(`history`)
-                let historyEntry=history.querySelector(`[data-date="${dateKey}"]`)
-                if(historyEntry){
-                    calories=Number((Number(historyEntry.dataset.calories)+calories).toFixed(3))
-                }else{
-                    historyEntry=document.createElement(`div`)
-                    historyEntry.dataset.date=dateKey
-                    history.appendChild(historyEntry)
-                }
-                historyEntry.dataset.calories=calories
-                historyEntry.textContent=`${dateText} szacunkowo zużyte kalorie to ${calories}.`
-                history.scrollTop=history.scrollHeight
-            }
             window.addEventListener(`load`,function(){
                 box=document.getElementById(`history`)
                 box.scrollTop=box.scrollHeight
@@ -104,7 +87,6 @@
                 timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value
                 if(timeInMinutes>0){
                     approximatelyCaloriesUsed=timeInMinutes*2.666 
-                    addHistoryEntry(approximatelyCaloriesUsed)
                 }
                 timeInMinutes=document.getElementById(`treadmillTimeInMinutes`).value=""
                 document.getElementById(`treadmillState`).children[0].style.display=`none`
@@ -129,7 +111,6 @@
                 timeInMinutes=document.getElementById(`swimmingPoolTimeInMinutes`).value
                 if(timeInMinutes>0){
                     approximatelyCaloriesUsed=timeInMinutes*5.333
-                    addHistoryEntry(approximatelyCaloriesUsed)
                 }
                 document.getElementById(`swimmingPoolTimeInMinutes`).value=""
                 document.getElementById(`swimmingPoolState`).children[0].style.display=`none`
